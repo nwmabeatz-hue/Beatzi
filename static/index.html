@@ -1,12 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beatzi</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d11">
+<title>Beatzi — Beat Marketplace</title>
+<style>
+:root{--bg:#090d11;--panel:#111820;--panel2:#17212a;--line:#25323d;--aqua:#12d6c3;--muted:#91a0ad;--white:#f4f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:18px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 24px}
+.brand{font-size:27px;font-weight:850;letter-spacing:-1px;color:var(--aqua)}.brand span{color:white}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:12px;padding:10px 14px}.btn.primary{background:var(--aqua);color:#041311;border:0;font-weight:750}
+.hero{border:1px solid #1d3940;background:radial-gradient(ellipse at 85% 0%,#12423f 0,transparent 48%),linear-gradient(135deg,#111b22,#0c1218);border-radius:24px;padding:28px 22px;margin-bottom:24px}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.2;margin:0 0 10px}.hero h1 em{font-style:normal;color:var(--aqua)}.hero p{color:#b6c3cc;margin:0 0 20px;max-width:550px;line-height:1.8}
+.searchrow{display:flex;gap:9px;max-width:650px}.searchrow input{flex:1;min-width:0;background:#080e13;border:1px solid #30404b;border-radius:12px;padding:13px;color:white;outline:none}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 14px}.sectionhead h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);color:#c6d0d7;background:var(--panel);border-radius:999px;padding:8px 14px}.chip.active{background:#123a38;border-color:#147d73;color:var(--aqua)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.beat{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.cover{height:150px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#142c34,#20202d 55%,#0d4b47);font-size:34px;font-weight:900;color:#b6fff5;letter-spacing:2px}.cover.c2{background:linear-gradient(135deg,#33213c,#171b2d,#15524b)}.cover.c3{background:linear-gradient(135deg,#26394b,#101820,#155b57)}.cover small{position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:3px;color:#d4fff9}
+.beatbody{padding:13px}.beatname{font-weight:750;margin-bottom:5px}.producer{font-size:12px;color:var(--muted)}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:13px}.price{color:var(--aqua);font-weight:750}.beatbuttons{display:flex;gap:7px;margin-top:12px}.beatbuttons button{flex:1}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);display:none}
+footer{margin-top:32px;text-align:center;color:#6f7e89;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:flex-end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:min(560px,100%);background:#111a22;border:1px solid var(--line);border-radius:20px;padding:20px;max-height:85vh;overflow:auto}.sheet h2{margin:0 0 16px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:#c5d0d7}.field input,.field select{background:#080e13;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;width:100%}.close{float:left}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:125px}}
+@media(max-width:480px){.wrap{padding:12px 12px 80px}.hero{padding:22px 16px}.grid{grid-template-columns:1fr 1fr;gap:9px}.cover{height:112px}.beatbody{padding:10px}.beatname{font-size:14px}.beatbuttons .btn{padding:8px 5px;font-size:12px}.actions .btn{padding:9px 10px}}
+</style>
 </head>
-<body style="background:#111;color:#00d9c5;text-align:center;font-family:sans-serif">
-<h1>Beatzi</h1>
-<p>Your beat marketplace</p>
-</body>
-</html>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Beat<span>zi</span></div>
+  <div class="actions"><button class="btn" id="langBtn">EN</button><button class="btn primary" id="uploadBtn">＋ آپلود بیت</button></div>
+</header>
+<section class="hero">
+  <h1>صدای بعدیِ تو، <em>اینجاست.</em></h1>
+  <p>بیت‌های تازه را کشف کن، تهیه‌کننده‌های مستقل را دنبال کن و صدای خودت را به بازار معرفی کن.</p>
+  <div class="searchrow"><input id="search" placeholder="جست‌وجوی بیت، سبک یا تهیه‌کننده..."><button class="btn primary" id="searchBtn">جست‌وجو</button></div>
+</section>
+<div class="sectionhead"><h2>کاوش بیت‌ها</h2><span class="muted" id="count">نمونه نمایشی</span></div>
+<div class="chips" id="chips">
+ <button class="chip active" data-cat="همه">همه</button><button class="chip" data-cat="Trap">Trap</button><button class="chip" data-cat="Drill">Drill</button><button class="chip" data-cat="Jerk">Jerk</button><button class="chip" data-cat="Afro">Afro</button><button class="chip" data-cat="R&B">R&amp;B</button><button class="chip" data-cat="Pluggnb">Pluggnb</button>
+</div>
+<div class="sectionhead"><h2 id="listTitle">محبوب‌ترین‌ها</h2><span class="muted">مرتب‌سازی بر اساس بازدید</span></div>
+<div class="grid" id="beats">
+ <article class="beat" data-cat="Trap" data-search="midnight trap nima"><div class="cover">MIDNIGHT<small>BEATZI EXCLUSIVE</small></div><div class="beatbody"><div class="beatname">Midnight Run</div><div class="producer">by Nima Beats · Trap</div><div class="meta"><span class="price">۳۵۰,۰۰۰ تومان</span><span>◉ 1.2k</span></div><div class="beatbuttons"><button class="btn" onclick="like(this)">♡ پسند</button><button class="btn" onclick="preview()">▶ پیش‌نمایش</button></div></div></article>
+ <article class="beat" data-cat="Drill" data-search="cold streets drill dark"><div class="cover c2">COLD STREETS<small>DARK DRILL</small></div><div class="beatbody"><div class="beatname">Cold Streets</div><div class="producer">by Northside · Drill</div><div class="meta"><span class="price">۴۲۰,۰۰۰ تومان</span><span>◉ 980</span></div><div class="beatbuttons"><button class="btn" onclick="like(this)">♡ پسند</button><button class="btn" onclick="preview()">▶ پیش‌نمایش</button></div></div></article>
+ <article class="beat" data-cat="Jerk" data-search="blue hour jerk bounce"><div class="cover c3">BLUE HOUR<small>JERK TYPE</small></div><div class="beatbody"><div class="beatname">Blue Hour</div><div class="producer">by Vanta · Jerk</div><div class="meta"><span class="price">۲۸۰,۰۰۰ تومان</span><span>◉ 760</span></div><div class="beatbuttons"><button class="btn" onclick="like(this)">♡ پسند</button><button class="btn" onclick="preview()">▶ پیش‌نمایش</button></div></div></article>
+</div>
+<div class="empty" id="empty">بیتی با این مشخصات پیدا نشد.</div>
+<footer>Beatzi · Independent sounds, one marketplace.</footer>
+</div>
+<div class="modal" id="modal"><div class="sheet"><button class="btn close" id="close">✕</button><h2>آپلود بیت جدید</h2><p class="muted">این فرم در نسخه نمایشی است؛ ذخیره و انتشار هنوز به اتصال بک‌اند نیاز دارد.</p>
+<div class="field"><label>نام بیت</label><input placeholder="مثلاً: Out of Reach"></div>
+<div class="field"><label>سبک</label><select><option>Trap</option><option>Drill</option><option>Jerk</option><option>Afro</option><option>R&B</option><option>Pluggnb</option></select></div>
+<div class="field"><label>قیمت (تومان)</label><input type="number" placeholder="350000"></div>
+<div class="field"><label>فایل صوتی</label><input type="file" accept="audio/*"></div>
+<div class="field"><label>کاور بیت</label><input type="file" accept="image/*"></div>
+<button class="btn primary" style="width:100%" onclick="alert('فرم نمایشی است؛ هنوز به سرور متصل نشده است.')">ثبت بیت (دمو)</button>
+</div></div>
+<script>
+const cards=[...document.querySelectorAll('.beat')];let category='همه';
+function filter(){const q=document.getElementById('search').value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(category==='همه'||c.dataset.cat===category)&&(!q||c.dataset.search.includes(q)||c.innerText.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block';document.getElementById('count').textContent=n+' مورد نمایشی'}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
+document.getElementById('searchBtn').onclick=filter;document.getElementById('search').addEventListener('input',filter);
+document.getElementById('uploadBtn').onclick=()=>document.getElementById('modal').classList.add('show');
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+function like(b){b.textContent=b.textContent.includes('♡')?'♥ پسند شد':'♡ پسند';}
+function preview(){alert('برای پخش پیش‌نمایش باید فایل صوتی واقعی به بیت متصل شود.');}
+document.getElementById('langBtn').onclick=()=>alert('نسخه انگلیسی در حال آماده‌سازی است.');
+</script>
+</body></html>
